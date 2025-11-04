@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/pessoa")
@@ -25,8 +24,10 @@ public class PessoaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Optional<Pessoa>> buscarPessoa(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.buscarPessoa(id));
+    public ResponseEntity<Pessoa> buscarPessoa(@PathVariable Long id) {
+        return service.buscarPessoa(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping

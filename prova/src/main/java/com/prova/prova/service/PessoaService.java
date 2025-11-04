@@ -22,12 +22,20 @@ public class PessoaService {
     }
 
     public Pessoa criarPessoa(Pessoa pessoa) {
+
+        if (pessoa == null){
+            throw new RuntimeException("Pessoa não encontrada");
+        }
+
         PessoaDbMySQLRepository entity = mapper.toEntity(pessoa);
-        PessoaDbMySQLRepository saved = repository.save(entity);
-        return mapper.toDomain(saved);
+        return mapper.toDomain(repository.save(entity));
     }
 
     public Optional<Pessoa> buscarPessoa(Long id) {
+        if (id == null){
+            throw new RuntimeException("Id está vazio");
+        }
+
         return repository.findById(id)
                 .map(mapper::toDomain);
     }
@@ -46,8 +54,7 @@ public class PessoaService {
 
         entityExistente.setName(pessoaAtualizada.getName());
         entityExistente.setEmail(pessoaAtualizada.getEmail());
-        PessoaDbMySQLRepository entitySalva = repository.save(entityExistente);
-        return mapper.toDomain(entitySalva);
+        return mapper.toDomain(repository.save(entityExistente));
     }
 
 

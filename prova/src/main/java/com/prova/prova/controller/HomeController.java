@@ -13,6 +13,6 @@ public class HomeController {
 
     @GetMapping("/listar-pessoas")
     public String listarPessoas() {
-        return "listar-pessoas"; // templates/listar-pessoas.html
+        return "listar-pessoas";
     }
 }
